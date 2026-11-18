@@ -50,6 +50,7 @@
 				modules = [
 					./hosts/homelab/configuration.nix
 					inputs.home-manager.nixosModules.home-manager
+					inputs.minegrub-world-sel-theme.nixosModules.default
 				];
 			};
 		};
