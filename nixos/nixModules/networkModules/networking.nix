@@ -8,7 +8,7 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
 	networking = {
-	  hostName = "nixos";
+	  hostName = "luciel";
 
 		networkmanager.enable = true; 
 

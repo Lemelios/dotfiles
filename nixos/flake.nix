@@ -43,11 +43,11 @@
 		pkgs-unstable = import unstable { inherit system; config.allowUnfree = true; };
 	in {
 		nixosConfigurations = {
-			current = stable.lib.nixosSystem {
+			luciel = stable.lib.nixosSystem {
 				inherit system;
 				specialArgs = { inherit inputs pkgs-unstable system; };
 				modules = [ 
-					./hosts/current/configuration.nix 
+					./hosts/luciel/configuration.nix 
 					inputs.home-manager.nixosModules.home-manager
 					inputs.minegrub-world-sel-theme.nixosModules.default
 				];
