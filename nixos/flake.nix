@@ -3,10 +3,10 @@
 
   inputs = {
 		unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-		stable.url  = "github:NixOS/nixpkgs/26.05";
+		stable.url  = "github:NixOS/nixpkgs/26.11";
 		flake-utils.url = "github:numtide/flake-utils";
 		home-manager = {
-			url = "github:nix-community/home-manager/release-26.05";
+			url = "github:nix-community/home-manager/release-26.11";
 			inputs.nixpkgs.follows = "stable";
 		};
 		pixie-sddm = {
