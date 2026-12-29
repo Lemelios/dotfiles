@@ -20,6 +20,7 @@
       ./hardware-configuration.nix
       ../../nixModules/networkModules/networkServices.nix
 			../../nixModules/systemModules/systemServices.nix
+			../../nixModules/networkModules/ssh.nix
     ];  
   
   # Set your time zone.
