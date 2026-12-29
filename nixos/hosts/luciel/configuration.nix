@@ -20,7 +20,18 @@ in
       (nix-home + /nixModules/networkModules/networkServices.nix)
 			(nix-home + /nixModules/systemModules/systemServices.nix)
     ];  
-  
+ 
+
+	controlCenter = {
+		# Bluetooth config can be found at nixModules/networkModules/bluetooth.nix
+		bluetooth.enable = true;
+
+		#git config can be found at nixModules/networkModules/git.nix
+		git.enable = true;
+
+		#ssh config can be found at nixModules/networkModules/ssh.nix
+		ssh.enable = true;
+	};
   # Set your time zone.
   time.timeZone = "Europe/Paris";
 

@@ -1,8 +1,16 @@
-{lib, pkgs, ...}:
+{lib, pkgs, config, ...}:
 
 {
-  programs.git = {
-    enable = true;
-    prompt.enable = true;
+	options = {
+		controlCenter.git = {
+			enable = lib.mkEnableOption "git";
+		};
+	};
+	
+	config = {
+		programs.git = lib.mkIf config.controlCenter.git.enable{
+			enable = true;
+			prompt.enable = true;
+		};
   };
 }
