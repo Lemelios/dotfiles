@@ -21,7 +21,7 @@
 
 					location = {
 						"/" = {
-							alias = "/pages";
+							proxyPass = "https://crochet-enfance.fr/pages/Accueil.html";
 							proxyWebSockets = true;
 							index = "Accueil.html";
 						};
