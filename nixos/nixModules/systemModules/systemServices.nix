@@ -5,13 +5,7 @@
 		./bootloader.nix
 		./systemPkgs.nix
 		./env.nix
+		./gc.nix
+		./power.nix
 	];
-
-	nix = {
-		gc = {
-			automatic = true;
-			dates = "weekly";
-		};
-		
-	};
 }

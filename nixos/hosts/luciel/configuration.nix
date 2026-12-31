@@ -23,14 +23,49 @@ in
  
 
 	controlCenter = {
-		# Bluetooth config can be found at nixModules/networkModules/bluetooth.nix
+
+		######### General controls #########
+		/*
+		general = {
+			timezone = "Europe/Paris";
+			local = "fr_FR.UTF-8";
+			keymap = "fr";
+		};
+		*/
+		
+		######### System controls ######### nixModules/systemModules/$.nix
+		
+		bootloader = {
+			loader = "grub";
+			grub = {
+				useOSProber = true;
+				theme = "minegrub";
+			};
+		};
+
+		garbageCollect = {
+			enable = true; 
+			dates = "weekly";
+			persistent = true;
+		};
+
+		power = {
+			enableUPower = true;
+			low = 20;
+		};
+
+		###################################
+	
+
+		######### Network controls ######### nixModules/networkModules/$.nix
+
 		bluetooth.enable = true;
 
-		#git config can be found at nixModules/networkModules/git.nix
 		git.enable = true;
 
-		#ssh config can be found at nixModules/networkModules/ssh.nix
 		ssh.enable = true;
+
+		####################################
 	};
   # Set your time zone.
   time.timeZone = "Europe/Paris";
@@ -50,8 +85,6 @@ in
     LC_TIME = "fr_FR.UTF-8";
   };
   
-  # add nix experimental commands 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -80,9 +113,6 @@ in
 		users.balthazar = import (nix-home + /nixModules/homeManagerModules/home.nix);
     extraSpecialArgs = { inherit inputs; };
 	}; 
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
   
 
   # List packages installed in system profile. To search, run:
@@ -152,12 +182,6 @@ in
 	
 	# Services
 
-	services.upower = { 
-		enable = true;
-		usePercentageForPolicy = true;
-		percentageLow = 20;
-	};
-
   xdg.portal = { 
   	enable = true; 
 		extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
@@ -170,28 +194,27 @@ in
 			enable = true;
 			user = "balthazar";
 		};
-	};
+		sddm = {
+			enable = true;
+			theme = "pixie";
+			wayland.enable = true;
 
-	services.displayManager.sddm = {
-		enable = true;
-		theme = "pixie";
-		wayland.enable = true;
+			enableHidpi = false; 
 
-		enableHidpi = false; 
+			settings = {
+								
+			};
 
-		settings = {
-							
+			autoNumlock = true;
+
+			package = pkgs.kdePackages.sddm; 
+
+			extraPackages = [
+				pkgs.kdePackages.qtsvg
+				pkgs.kdePackages.qtdeclarative
+				pkgs.kdePackages.qt5compat
+			];
 		};
-
-		autoNumlock = true;
-
-		package = pkgs.kdePackages.sddm; 
-
-		extraPackages = [
-			pkgs.kdePackages.qtsvg
-      pkgs.kdePackages.qtdeclarative
-      pkgs.kdePackages.qt5compat
-		];
 	};
 
   # Some programs need SUID wrappers, can be configured further or are

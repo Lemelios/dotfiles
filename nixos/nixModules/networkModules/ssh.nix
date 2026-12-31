@@ -9,14 +9,15 @@
 			};
 		};
 	};
-
-	config.services.openssh = lib.mkIf config.controlCenter.ssh.enable{
-		enable = true; 
-		openFirewall = config.controlCenter.ssh.host.openFirewall;
-		settings = { 
-			PasswordAuthentication = false; 
-			PermitRootLogin = "no"; 
-			MaxAuthTries = 3; 
-		}; 
+	config = {
+		services.openssh = lib.mkIf config.controlCenter.ssh.enable{
+			enable = true; 
+			openFirewall = config.controlCenter.ssh.host.openFirewall;
+			settings = { 
+				PasswordAuthentication = false; 
+				PermitRootLogin = "no"; 
+				MaxAuthTries = 3; 
+			}; 
+		};
 	};
 }
