@@ -7,6 +7,7 @@
 let 
   dotfiles = ../../..;
 	nix-home = ../..;
+	cfg = config.controlCenter;
 in 
 {
 	
@@ -23,6 +24,18 @@ in
  
 
 	controlCenter = {
+		
+		/* 
+		controlCenter should be the only thing apart from home-manager to have a place inside configuration.nix, as of 492539 it is not yet the case but every commit goes for it more
+
+		home-manager needs to be there, as least for now but i could probably make another file for it later
+
+		every configuration bit has a special area in the control center, if anything is missing feel free to open an issue 
+
+		the organisation is purely empirical, will probably switch to something more logical later. 
+
+		user configuration is now the only thing that is not here, it will probably be ported to this control center in a later update but not yet considering it works fine like that and is still pretty organized, and there is some more work to do before thinking about optimizations like that. 
+		*/
 
 		######### General controls #########
 		/*
@@ -66,6 +79,7 @@ in
 		ssh.enable = true;
 
 		####################################
+		
 	};
   # Set your time zone.
   time.timeZone = "Europe/Paris";
@@ -110,8 +124,19 @@ in
 		useUserPackages = true;
 		useGlobalPkgs = true;
 		backupFileExtension = "backup";
-		users.balthazar = import (nix-home + /nixModules/homeManagerModules/home.nix);
-    extraSpecialArgs = { inherit inputs; };
+    users.balthazar = { config, ... }: {
+			imports = [ (nix-home + /nixModules/homeManagerModules/home.nix) ];
+
+			controlCenter.user = {
+				username = "balthazar";
+				homeDir = "/home/balthazar";
+				userPath = [ "${config.controlCenter.user.homeDir}/pbin" ];
+				sessionVars = {
+					IP = "83.202.128.51";
+				};
+			};
+		};
+		extraSpecialArgs = { inherit inputs; };
 	}; 
   
 

@@ -4,12 +4,13 @@
 	imports = [
 		./discord.nix
 		./kitty.nix
-		./neovim.nix 
+		./neovim/neovim.nix 
 		./hyprpaper.nix
+		./rofi.nix
 	];
 
 	options = {
-		dUser = {
+		controlCenter.user = {
 			username = lib.mkOption {
 				type = lib.types.str;
 				default = "balthazar";
@@ -21,26 +22,26 @@
 			};
 			userPath = lib.mkOption {
 				type = lib.types.listOf lib.types.str;
-				default = [ "$HOME/pbin" ];
+				default = [];
 				description = "the paths added to the default user's personal PATH variable";
 			};
 			sessionVars = lib.mkOption {
 				type = lib.types.attrs;
-				default = {IP="83.202.128.51";};
+				default = {};
 			};
 		};
 	};
 
 	config = 
 		let 
-			dUser	= config.dUser;
+			cfg	= config.controlCenter.user;
 		in{
 		home = {
-			username = dUser.username;
-			homeDirectory = dUser.homeDir;
+			username = cfg.username;
+			homeDirectory = cfg.homeDir;
 			stateVersion = "26.05";
-			sessionPath = dUser.userPath;
-			sessionVariables = dUser.sessionVars;
+			sessionPath = cfg.userPath;
+			sessionVariables = cfg.sessionVars;
 		};
 	};
 }
