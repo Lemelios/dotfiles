@@ -11,15 +11,21 @@ let
 in 
 {
 	
-	nixpkgs.config.permittedInsecurePackages = [
-		"quickjs-2025-09-13-2"
-  ];
+	nixpkgs = {
+		config =  {
+			allowUnfree = true;
+			permittedInsecurePackages = [
+				"quickjs-2025-09-13-2"
+			];
+		};
+	};
 
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       (nix-home + /nixModules/networkModules/networkServices.nix)
 			(nix-home + /nixModules/systemModules/systemServices.nix)
+			(nix-home + /nixModules/guiModules/GuiUtilApps.nix)
     ];  
  
 
